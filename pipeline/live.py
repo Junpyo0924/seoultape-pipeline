@@ -1,9 +1,9 @@
-"""실시간(15분 간격) 공시 갱신: 새 공시가 올라오면 시가총액 상위 100개 회사 페이지와 'Latest filings' 피드에 반영.
-사용법: python3 pipeline/live.py   (scripts/live.sh 가 launchd로 15분마다 실행)
+"""실시간 공시 갱신: 새 공시가 올라오면 시가총액 상위 100개 회사 페이지와 'Latest filings' 피드에 반영.
+실행: GitHub Actions가 평일 15분마다, 밤·주말은 1시간마다 실행 (예약은 Cloudflare Worker가 한국 시간 기준으로 판단).
 - DART 공시 목록은 접수 즉시 올라온다. 오늘·어제 접수분을 읽어 아직 반영 안 된 것만 처리.
-- 새 공시는 원문을 읽어 사실 추출(facts.py) → Claude 번역(translate.py) → 사이트 재생성.
-- 루머 관련 공시(조회공시 요구·답변)는 rumor=True 로 표시해 사이트에서 'Rumor' 배지를 단다.
-결과: data/live.json (최근 7일 새 공시), data/companies.json 갱신. 새 공시가 있으면 종료코드 0과 'NEW n' 출력."""
+- 새 공시는 원문을 읽어 사실 추출(facts.py) → 번역(translate.py) → 숫자 검산(verify.py) → 사이트 재생성.
+- 풍문·보도 관련 조회공시 답변은 rumor=True 로 표시해 사이트에서 'Press report' 배지와 회사 답변을 함께 보여준다.
+결과: data/live.json (최근 7일 새 공시), data/companies.json 갱신. 'NEW n'(새 공시 수) 출력."""
 import json
 import re
 from datetime import date, datetime, timedelta

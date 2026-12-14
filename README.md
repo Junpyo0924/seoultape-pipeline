@@ -32,6 +32,16 @@ About 3,200 lines of Python, shell and JavaScript in total. The pipeline uses on
 - **Fault tolerance.** A failed DART or Bank of Korea (ECOS) call skips that run and keeps the last good data.
 - **Compliance.** Exchange price data is used internally only, because of its redistribution terms. The site gives no investment advice.
 
-Built by the founder of Seoul Tape with AI coding agents. Code comments are in Korean.
+## My role
+
+I run Seoul Tape on my own and built this pipeline with AI coding agents. I decide what the system should do and check that it does it:
+
+- Set the product rules: cover every material filing for the top 100 companies, always show the most recently filed results, and never publish a number that cannot be traced to the Korean original.
+- Defined what counts as an error and reviewed failed checks against the DART originals.
+- Asked the Korea Exchange about data licensing and, based on its answer, kept exchange price data off the site.
+- Chose the architecture trade-offs: standard library only, static pages, scheduled cloud runs at near-zero cost.
+- Run the publication itself: site, weekly newsletter and social channels.
+
+Code comments are in Korean.
 
 These files are shared for reading. They depend on private modules (`collect`, `common`, `companies`, `facts`) and will not run on their own. All rights reserved.
